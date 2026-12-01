@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledgerly-ai-service"
+version = "0.1.0"
+description = "CrewAI product management service for Ledgerly"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "crewai[google-genai]==1.15.45",
+    "bcrypt>=4.2,<5.0",
+    "fastapi==0.165.0",
+    "python-dotenv>=1.0,<2.0",
+    "uvicorn[standard]>=0.34,<1.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "httpx>=0.28,<1.0",
+    "pytest>=8.3,<10.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
